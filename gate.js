@@ -53,7 +53,7 @@
     '<input id="kqcode" autocomplete="off" autocapitalize="characters" placeholder="เช่น KP-AB12-CD34" style="width:100%;box-sizing:border-box;font:inherit;font-size:1.15rem;text-align:center;letter-spacing:1px;padding:12px;border-radius:12px;border:2px solid #aab4d4;background:#fff;color:#111;text-transform:uppercase">' +
     '<button id="kqgo" style="margin-top:12px;width:100%;font:inherit;font-weight:700;font-size:1.1rem;padding:12px;border:0;border-radius:12px;background:#eec35a;color:#1c1403;cursor:pointer">เข้าสู่ระบบ</button>' +
     '<p id="kqmsg" style="min-height:1.4em;margin:10px 0 0;color:#b3261e;font-size:.9rem"></p>' +
-    ((URL && CLAIMK) ? '<p style="margin:12px 0 0"><a id="kqclaim" href="#" style="color:#eec35a;font-size:.95rem;font-weight:700">ยังไม่มีรหัส? กรอกอีเมลรับรหัสทันที</a></p>' +
+    (URL ? '<p style="margin:12px 0 0"><a id="kqclaim" href="#" style="color:#eec35a;font-size:.95rem;font-weight:700">โอนแล้ว? แนบสลิปรับรหัสทันที</a></p>' +
       '<p style="margin:8px 0 0"><a id="kqforgot" href="#" style="color:#bcae85;font-size:.85rem">ลืมรหัส? กู้รหัสด้วยอีเมล</a></p>' : '<p style="margin:6px 0 0;color:#bcae85;font-size:.8rem">ลืมรหัส? ติดต่อทีมงานครูพัดเพื่อขอรหัสใหม่</p>') + '</div>';
   var mounted = false;
   function mount() {
@@ -90,7 +90,7 @@
       var rc = mode === 'recover';
       var fs = 'width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:11px;border-radius:12px;border:2px solid #aab4d4;background:#fff;color:#111;margin-top:8px';
       card.innerHTML = '<div style="font-size:38px">🧾</div><h2 style="margin:6px 0 4px;color:#eec35a;font-size:1.3rem">' + (rc ? 'กู้รหัสด้วยอีเมล' : 'รับรหัสทันที') + '</h2>' +
-        '<p style="margin:0 0 8px;color:#bcae85;font-size:.9rem">' + (rc ? 'กรอกอีเมลที่เคยใช้รับรหัส ระบบจะแสดงรหัสเดิมของคุณให้ทันที (ไม่ต้องแนบสลิป)' : 'กรอกชื่อจริง-นามสกุลจริงที่ใช้โอนเงิน กับอีเมล แล้วแนบรูปสลิป (ทีมงานใช้ตรวจสอบภายหลัง) ระบบจะแสดงรหัสให้ทันที') + '</p>' +
+        '<p style="margin:0 0 8px;color:#bcae85;font-size:.9rem">' + (rc ? 'กรอกอีเมลที่เคยใช้รับรหัส ระบบจะแสดงรหัสเดิมของคุณให้ทันที (ไม่ต้องแนบสลิป)' : 'ยอดโอนต้องตรง 1,699 / 1,499 / 999 / 799 บาท กรอกชื่อจริง อีเมล แล้วแนบสลิป ระบบตรวจผ่านจะแสดงรหัสให้ทันที') + '</p>' +
         (rc ? '<input id="kqnm" type="hidden" value="">' : '<input id="kqnm" autocomplete="name" placeholder="ชื่อจริง นามสกุลจริง (ตามสลิปโอนเงิน)" style="' + fs + '">') +
         '<input id="kqem" type="email" autocomplete="email" autocapitalize="none" placeholder="' + (rc ? 'อีเมลที่เคยใช้รับรหัส' : 'อีเมล (ไว้ติดต่อ/กู้รหัส)') + '" style="' + fs + '">' +
         (rc ? '<input id="kqsl" type="hidden">' : '<label style="display:block;margin-top:8px;color:#bcae85;font-size:.85rem;text-align:left">รูปสลิปการโอน (บังคับ)</label>' +
@@ -157,7 +157,7 @@
         if (!rc && nm.value.trim().split(/\s+/).filter(function (w) { return w.length >= 2; }).length < 2) { say('กรอกชื่อจริงและนามสกุลจริง (คั่นด้วยเว้นวรรค) ตามที่ใช้โอนเงินก่อนนะคะ', false); return; }
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { say('กรอกอีเมลให้ถูกต้องก่อนนะคะ', false); return; }
         if (!rc && !fl.files[0]) { say('แนบรูปสลิปก่อนนะคะ', false); return; }
-        sd.disabled = true; say(rc ? 'กำลังค้นหารหัส...' : 'กำลังออกรหัส...', true);
+        sd.disabled = true; say(rc ? 'กำลังค้นหารหัส...' : 'กำลังตรวจสลิป...', true);
         if (rc) { post('recover').then(after).catch(fail); return; }
         shrink(fl.files[0]).then(function (d) { img = d; return post('claim'); }).then(after).catch(fail);
       };
