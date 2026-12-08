@@ -46,8 +46,8 @@
   }
   document.documentElement.style.overflow = 'hidden';
   var ov = document.createElement('div');
-  ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0f0d09;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Sarabun,system-ui,sans-serif';
-  ov.innerHTML = '<div style="background:#1a160e;border:2px solid #c99a2c;border-radius:16px;max-width:380px;width:100%;padding:26px 22px;text-align:center;color:#f6efdc;box-shadow:0 10px 40px rgba(0,0,0,.5)">' +
+  ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0f0d09;display:flex;overflow-y:auto;padding:20px;font-family:Sarabun,system-ui,sans-serif';
+  ov.innerHTML = '<div style="margin:auto;background:#1a160e;border:2px solid #c99a2c;border-radius:16px;max-width:380px;width:100%;padding:26px 22px;text-align:center;color:#f6efdc;box-shadow:0 10px 40px rgba(0,0,0,.5)">' +
     '<h2 style="margin:6px 0 4px;color:#eec35a;font-size:1.4rem">คอร์ส VIP70</h2>' +
     '<p style="margin:0 0 14px;color:#bcae85;font-size:.95rem">กรอกรหัสสมาชิกเพื่อเข้าใช้งาน</p>' +
     '<input id="kqcode" autocomplete="off" autocapitalize="characters" placeholder="เช่น KP-AB12-CD34" style="width:100%;box-sizing:border-box;font:inherit;font-size:1.15rem;text-align:center;letter-spacing:1px;padding:12px;border-radius:12px;border:2px solid #aab4d4;background:#fff;color:#111;text-transform:uppercase">' +
@@ -130,10 +130,25 @@
         sd.disabled = false; rv.disabled = false;
         say(r.message || 'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง', !!r.ok);
         rv.style.display = r.canReview ? 'block' : 'none';
-        if (r.ok && (r.status === 'issued' || r.status === 'recovered') && r.code) { codeView(r.code, r.mailed, r.status === 'recovered'); return; }
+        if (r.ok && (r.status === 'issued' || r.status === 'recovered') && r.code) { codeView(r.code, r.mailed, r.status === 'recovered', r.deliver); return; }
         if (r.ok && (r.status === 'issued' || r.status === 'resent')) { sd.style.display = 'none'; }
       }
-      function codeView(code, mailed, recovered) {
+      function linkList(d) {   // ลิงก์ไฟล์/จัดส่ง/กลุ่ม ตามโปรที่จ่าย (เซิร์ฟเวอร์ส่งมาใน r.deliver)
+        var items = (d.files || []).map(function (f) { return ['📄 ' + f.t, f.u]; });
+        if (d.shipForm) items.unshift(['📮 แจ้งที่อยู่จัดส่งหนังสือ (รอประมาณ 60 วัน)', d.shipForm]);
+        if (d.lineVip) items.push(['💬 กลุ่มไลน์ VIP ปรึกษาการสอบ', d.lineVip]);
+        if (d.lineMedia) items.push(['🎁 กลุ่มสื่อตลอดชีพ', d.lineMedia]);
+        var box = document.createElement('div'); box.style.cssText = 'margin-top:12px;text-align:left';
+        box.innerHTML = '<p style="margin:0;color:#eec35a;font-size:.9rem;font-weight:700">กดเปิดและเก็บลิงก์ก่อนเข้าใช้งานนะครับ 👇</p>';
+        items.forEach(function (it) {
+          if (!it[1]) return;
+          var a = document.createElement('a'); a.href = it[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = it[0];
+          a.style.cssText = 'display:block;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff;color:#111;font-weight:700;font-size:.9rem;text-decoration:none';
+          box.appendChild(a);
+        });
+        return box;
+      }
+      function codeView(code, mailed, recovered, deliver) {
         try { localStorage.setItem('kq70_claimed', code); } catch (e) {}
         card.innerHTML = '<div style="font-size:42px">🎉</div><h2 style="margin:6px 0 4px;color:#eec35a;font-size:1.3rem">' + (recovered ? 'พบรหัสของคุณแล้ว!' : 'รับรหัสสำเร็จ!') + '</h2>' +
           '<p style="margin:0 0 8px;color:#bcae85;font-size:.9rem">รหัสเข้าใช้งานของคุณ (จดหรือกดคัดลอกเก็บไว้นะคะ)</p>' +
@@ -143,6 +158,7 @@
           '<p id="kqem2" style="min-height:1.3em;margin:8px 0 0;color:#7ee2a0;font-size:.85rem">' + (mailed ? 'ส่งสำเนาเข้าอีเมลแล้ว' : '') + '</p>' +
           '<p style="margin:2px 0 0;color:#bcae85;font-size:.78rem">รหัสนี้ใช้ได้ 5 เครื่อง โปรดอย่าส่งต่อให้ผู้อื่น</p>';
         var m2 = card.querySelector('#kqem2');
+        if (deliver) card.insertBefore(linkList(deliver), card.querySelector('#kqenter'));
         card.querySelector('#kqcp').onclick = function () {
           var done = function () { m2.textContent = 'คัดลอกแล้ว ✅'; };
           try { navigator.clipboard.writeText(code).then(done, function () { m2.textContent = 'กดค้างที่รหัสแล้วคัดลอกเองได้เลย'; }); } catch (e) { m2.textContent = 'กดค้างที่รหัสแล้วคัดลอกเองได้เลย'; }
