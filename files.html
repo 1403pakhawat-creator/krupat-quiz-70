@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="gate.js"></script>
+<title>ไฟล์ติวคืนหมาเห่า — ครูพัด</title>
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#1f2933;--mute:#617080;--line:#d9e2e0;--main:#e91e78}
+@media (prefers-color-scheme:dark){:root{--bg:#121816;--card:#1c2522;--ink:#e8efec;--mute:#9bacaa;--line:#31403c;--main:#ff4d94}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Sarabun',Tahoma,sans-serif;font-size:17px;line-height:1.5}
+header{background:linear-gradient(135deg,#0b1f4b,#5b2a86);color:#fff;padding:24px 16px 18px}header .in,.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:24px}header p{margin:6px 0 0;opacity:.9;font-size:15px}.back{color:#fff;opacity:.9;text-decoration:none;font-size:15px;display:inline-block;margin-bottom:8px}
+.wrap{padding:0 16px 50px}h2{font-size:19px;margin:24px 0 8px}
+.f{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;color:var(--ink);text-decoration:none}
+.f:hover{border-color:var(--main)}.ic{font-size:22px}.t{flex:1}.s{color:var(--mute);font-size:13px;white-space:nowrap}
+</style><style id="vip70">
+/* ===== ธีม VIP70 "ลู่วิ่ง" (แก้สี/ฟอนต์ที่ไฟล์นี้ แล้ว build ใหม่) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600;700&display=swap');
+:root{--green:#0b7a45;--track:#1750c4;--track-d:#0f3488;--ink:#0c1330;--bg:#f2f8f5;--card:#fff;--line:#cbd3ea;--mute:#48527a;--flag:#ffd02e;
+  --main:#1750c4;--main-d:#0f3488;--navy:#0c1330;--chip:#e0e6f7;--ok:#136c34;--okbg:#e2f4e8;--bad:#b3261e;--badbg:#fbe9e7;--tip:#fff4c7;--hint:#fff4c7;--hintink:#5a4300;
+  --fd:'Chakra Petch','IBM Plex Sans Thai Looped',sans-serif;--fb:'IBM Plex Sans Thai Looped',system-ui,sans-serif;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb)}
+h1,h2,h3,.score,.pp{font-family:var(--fd);text-wrap:balance}
+a:focus-visible,button:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.band{height:8px;background:var(--track)}
+
+/* ---- หน้าแรก / ห้องปี 69 ---- */
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding:8px max(16px,calc((100% - 1000px)/2))}
+.brand{font-family:var(--fd);font-weight:700;font-size:1.05rem}
+.top-bar .duo{margin:0;gap:8px;align-items:center}
+.top-bar .duo .logo{height:44px;width:44px;margin:0;border:0;box-shadow:none;animation:none;background:none}
+.top-bar .duo .nm,.top-bar .duo .x{display:none}
+header.track{color:#fff;padding:0;text-align:left;margin:0;background:var(--track)}
+body.hub header.track{background:var(--track)!important;border:0}
+.track .inner{max-width:1000px;margin:0 auto;padding:44px 16px 30px}
+.track h1{font-size:clamp(2.8rem,11vw,6.4rem);line-height:1.15;margin:0;color:#fff;font-style:italic;letter-spacing:-.01em}
+.track p{margin:6px 0 0;font-size:1.05rem;color:#dbe3ff}
+.lanes{border-top:3px solid #fff}
+.lane{display:flex;align-items:stretch;text-decoration:none;color:#fff;border-bottom:3px solid #fff;padding:0 max(16px,calc((100% - 1000px)/2));gap:18px}
+.lane b{font-family:var(--fd);font-style:italic;font-size:clamp(2.6rem,9vw,4rem);line-height:1;padding:14px 18px 14px 0;border-right:3px solid #fff;min-width:2.1em;display:flex;align-items:center}
+.lane span{display:flex;flex-direction:column;justify-content:center;padding:12px 0;font-size:.95rem}
+.lane strong{font-family:var(--fd);font-size:1.35rem}
+.lane.now{background:var(--flag);color:var(--ink)}
+.lane.now b{border-color:var(--ink)}
+.lane.past{background:#6c7391}
+.lane:hover strong{text-decoration:underline}
+header.track.archive,body.hub.old header.track{background:#596080!important}
+.track .back{color:#fff;font-weight:700}
+main.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+.hub h2{font-size:1.5rem;color:var(--ink);margin:30px 0 10px;padding-bottom:6px;border-bottom:4px solid var(--track);scroll-margin-top:12px}
+.hub.old h2{border-color:#596080}
+.soon{background:#fff;border-left:8px solid var(--flag);padding:26px 20px;font-weight:600}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.door,a.set.door{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#fff;background:var(--ink);border:0;border-radius:4px;padding:18px 20px}
+.door strong{font-family:var(--fd);font-size:1.3rem}.door span{color:#c3cbe8;font-size:.92rem}
+a.set.book{margin-top:20px;background:#fff;color:var(--ink);border:2px solid var(--ink)}.book span{color:var(--mute)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cats a{text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 14px;font-weight:600;font-size:.92rem}
+.cats a:hover{border-color:var(--track)}
+/* กระดานคะแนน = สกอร์บอร์ด */
+.hub .hero-lb{max-width:none;margin:30px 0 0;background:var(--ink);border:0;border-radius:4px;color:#fff;box-shadow:none;animation:none;padding:18px}
+.hero-lb::after,.hero-lb .spark,.crown,.med{display:none}
+.hub .hero-lb h2{background:none;-webkit-text-fill-color:var(--flag);color:var(--flag);filter:none;border:0;text-align:left;margin:0}
+.hero-lb .tag,.hero-lb .empty-lb,.hero-lb .me{text-align:left;color:#c3cbe8}
+.pc,.pc.p1,.pc.p2,.pc.p3{background:#1b254d;border:0;border-top:5px solid var(--flag);border-radius:0;box-shadow:none;animation:none}
+.pn{color:#fff}.pp{background:none;-webkit-text-fill-color:var(--flag);color:var(--flag)}
+
+/* ---- หน้าทำข้อสอบและหน้าอื่นๆ ---- */
+.card{border:0;border-top:6px solid var(--track);border-radius:4px}
+.btn,.btn:hover{border-radius:4px;color:#fff;background:var(--track)}.btn:hover{background:var(--track-d)}
+.opt{border-radius:4px;border-width:0 0 0 8px;border-style:solid;border-color:var(--line);background:#f4f6fc}
+.opt:hover:not(:disabled){border-color:var(--track)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+body:not(.hub) .hero{background:var(--track);border:0;border-radius:4px;color:#fff}
+.hero .chip{background:var(--flag);color:var(--ink);border-radius:3px}.hero .sub{color:#dbe3ff}
+body:not(.hub)>header{background:var(--track)!important;border:0;border-bottom:6px solid var(--flag)}
+.bar,.bar i{border-radius:0}.bar i{background:var(--track)}
+.nf i{color:var(--cd)}
+.b.fo,.b.fl{background:var(--chip);color:var(--ink);border-color:var(--line)}
+.top-bar .duo{display:flex;flex-wrap:nowrap}.top-bar .duo .lg{max-width:none}
+.hub a.set{display:block;text-decoration:none;color:inherit}.hub a.set.door{display:flex}
+.hub .best{display:block}.mrow{display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--mute)}.mbar{height:5px;background:var(--line);overflow:hidden}.mbar i{display:block;height:100%}
+.pod{display:flex;justify-content:flex-start;align-items:flex-end;gap:8px;margin-top:10px}
+.hub .pc{flex:1;max-width:180px;text-align:center;padding:10px 6px}.pn,.pp{display:block;font-weight:700}.pp{font-size:1.3rem}
+.rest{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.rest span{background:#1b254d;padding:3px 10px;font-size:.84rem}
+.hub .hero-lb .nf{display:inline-flex;flex-direction:column;align-items:center}.hub .hero-lb .nf i{font-style:normal;font-size:.74em;color:var(--c)}
+.hub .top:not(:empty){display:block;font-size:.8rem;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* รายการเนื้อหาคอร์ส 70 */
+.start{background:var(--flag);margin:0 0 4px;padding:12px 18px;font-weight:600}.start b{font-family:var(--fd);font-size:1.35rem;margin-left:8px}
+.course{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:760px){.course{grid-template-columns:repeat(2,1fr);gap:10px}}
+.course li{background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.course .pic{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 55%),linear-gradient(145deg,var(--c1),var(--c2))}
+.course .art{font-size:clamp(68px,10vw,100px);line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.course img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.course strong{display:block;font-size:1.02rem;line-height:1.35;padding:10px 12px 14px}
+.course .st{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.5);color:#fff;font-size:.78rem;font-weight:700;border-radius:99px;padding:2px 10px}
+.course .qty{position:absolute;bottom:8px;right:8px;background:#fff;color:var(--ink);font-family:var(--fd);font-weight:700;font-size:1.05rem;border-radius:99px;padding:1px 12px}
+
+/* ===== กริดปกแนวตั้ง ===== */
+.hub .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
+@media (min-width:640px){.hub .grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media (min-width:920px){.hub .grid{grid-template-columns:repeat(4,1fr)}}
+.hub a.set.tile{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:16px;border:2px solid var(--line);background:var(--card);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1.2),box-shadow .22s,border-color .22s}
+.hub a.set.tile:hover,.hub a.set.tile:focus-visible{transform:translateY(-8px) scale(1.035);border-color:#e0a800;box-shadow:0 14px 28px rgba(11,31,75,.28),0 0 0 2px rgba(255,215,64,.45);z-index:2;outline:none}
+.hub .tile .cv{position:relative;aspect-ratio:4/3.1;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.28),transparent 55%),linear-gradient(145deg,var(--c1),var(--c2))}
+.hub .tile .art{font-size:clamp(54px,9vw,76px);filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));transition:transform .25s}
+.hub .tile:hover .art,.hub .tile:hover .logos img{transform:scale(1.14) rotate(-4deg)}
+.hub .tile .logos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}
+.hub .tile .logos img{height:40px;width:auto;background:rgba(255,255,255,.92);border-radius:8px;padding:3px;transition:transform .25s}
+.hub .tile .no{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.45);color:#fff;font-size:.78rem;font-weight:700;border-radius:99px;padding:2px 10px;backdrop-filter:blur(2px)}
+.hub .tile .cnt{position:absolute;bottom:8px;right:8px;background:#ffd740;color:#3a2a00;font-size:.78rem;font-weight:700;border-radius:99px;padding:1px 10px}
+.hub .tile .tb{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+.hub .tile .t{margin:0;font-weight:700;font-size:1rem;line-height:1.3}
+.hub .tile .s{margin:2px 0 6px;color:var(--mute);font-size:.82rem}
+.hub .tile .go{margin-top:auto;font-size:.9rem}
+.hub .tile .mystat{padding:6px 8px 8px;margin:2px 0 8px}
+.hub .tile .mrow{font-size:.78rem;gap:2px 10px}
+.hub .tile .top:not(:empty){font-size:.78rem}
+@media (prefers-reduced-motion:reduce){.hub a.set.tile,.tile .art,.tile .logos img{transition:none}a.set.tile:hover{transform:none}}
+.hub .tile .cv.poster{aspect-ratio:3/4;background:#111}
+.hub .tile .no,.hub .tile .cnt{z-index:2}
+.hub .tile .cv.poster .no{top:auto;bottom:8px;left:8px}
+.hub .tile .posterimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.hub .tile:hover .posterimg{transform:scale(1.06)}
+
+.hub .no{display:inline-block;font-weight:700}
+.hub .tile .go{color:var(--track)}
+.hub a.set.tile{border-radius:12px}
+.hub a.set.tile:hover,.hub a.set.tile:focus-visible{border-color:var(--flag);box-shadow:0 12px 24px rgba(11,80,60,.25)}
+.hub .tile .cnt{background:var(--flag);color:var(--ink)}
+/* โทน เขียว น้ำเงิน ขาว เหลือง */
+header.track,body.hub header.track{background:var(--green)!important}
+header.track.archive,body.hub.old header.track{background:#5b6b66!important}
+.track p{color:#e4f7ec}
+.lane.past{background:#6d7d78}
+.lanes{background:#fff}
+.hub h2{border-color:var(--green)}.hub.old h2{border-color:#5b6b66}
+.top-bar{border-bottom:6px solid var(--flag)}
+.band{background:var(--green)}
+body:not(.hub)>header{background:var(--green)!important}
+.door,a.set.door{background:var(--track)}.door span{color:#dce6ff}
+.door+.door{background:var(--green)}
+a.set.book{background:#fff;border-color:var(--green)}.book span{color:var(--mute)}
+.hub .hero-lb{background:var(--track-d)}.pc,.pc.p1,.pc.p2,.pc.p3,.rest span{background:#1c47a8}
+.card{border-top-color:var(--green)}
+.hub .mystat.empty{display:none}
+.cats-title{font-family:var(--fd);font-size:1.25rem;margin:34px 0 0}
+.cats{margin-top:10px}
+/* ป้ายสปอร์ตในแถบ 69 */
+.lane.past{flex-wrap:wrap}
+.dash{align-self:center;margin:14px 8px 14px auto;font-style:italic;display:flex;align-items:center;gap:22px;position:relative;isolation:isolate;padding:10px 26px 10px 30px;color:#fff}
+.dash::before,.dash::after{content:"";position:absolute;inset:0;transform:skewX(-14deg)}
+.dash::before{background:var(--track);z-index:-1}
+.dash::after{background:var(--flag);z-index:-2;translate:8px 7px}
+.dash .txt{display:flex;flex-direction:column;padding:0;font-family:var(--fd);line-height:1.25}
+.dash small{font-size:.9rem;font-weight:600;color:var(--flag)}
+.dash b{font:700 1.6rem/1.3 var(--fd);border:0;padding:0;min-width:0;display:block}
+.dash .chev{display:flex;flex-direction:row;padding:0;gap:2px}
+.dash .chev i{width:13px;height:30px;background:var(--flag);clip-path:polygon(0 0,45% 0,100% 50%,45% 100%,0 100%,55% 50%);animation:go 1.2s linear infinite}
+.dash .chev i:nth-child(2){animation-delay:.2s}.dash .chev i:nth-child(3){animation-delay:.4s}
+@keyframes go{0%,100%{opacity:.2}40%{opacity:1}}
+.lane.past .dash{transition:translate .18s}.lane.past:hover .dash{translate:6px 0}
+@media (max-width:640px){.dash{flex-basis:calc(100% - 16px);justify-content:space-between;margin:4px 8px 18px}.dash b{font-size:1.35rem}}
+@media (prefers-reduced-motion:reduce){.dash .chev i{animation:none}}
+
+/* ===== พรีเมียม ดำ-ทอง (ลบบล็อกนี้ = กลับเป็นธีมเขียว-น้ำเงิน) ===== */
+:root{--bg:#0f0d09;--card:#1a160e;--ink:#f6efdc;--mute:#bcae85;--line:#3a3019;--gold:#eec35a;--green:#c99a2c;--track:#eec35a;--track-d:#c99a2c;--flag:#f5cf66;
+  --main:#eec35a;--main-d:#c99a2c;--navy:#f7da86;--chip:#2a2311;--ok:#62d686;--okbg:#14301d;--bad:#ff8f80;--badbg:#391b16;--tip:#332a10;--hint:#332a10;--hintink:#f6e3a8;color-scheme:dark}
+body,body.hub{background:radial-gradient(1200px 620px at 50% -80px,#2c2412 0%,transparent 70%),var(--bg);color:var(--ink)}
+.band,.top-bar{border:0}.band{background:linear-gradient(90deg,#8a6a12,#ffe58a,#c9951c,#fff3b0,#8a6a12)}
+.top-bar{background:transparent;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.top-bar .duo .logo{height:52px;width:52px;border:3px solid #d9ad45;box-shadow:0 0 14px rgba(238,195,90,.45)}
+header.track,body.hub header.track,header.track.archive,body.hub.old header.track,body:not(.hub)>header{background:transparent!important}
+.track .inner{text-align:center;padding:48px 16px 34px}
+.track h1{font-style:normal;padding:.08em 0;background:linear-gradient(180deg,#fff3bf,#efc254 55%,#b78622);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.track p{color:var(--mute)}.track .back{color:var(--gold)}
+.lanes{background:transparent;border:0;max-width:1000px;margin:0 auto;padding:0 16px;display:grid;gap:12px}
+.lane{border:1px solid var(--line);border-radius:14px;padding:0 18px;overflow:hidden}
+.lane b{border-right:1px solid currentColor}
+.lane.now{background:linear-gradient(180deg,#ffe58a,#d6a22a);color:#1c1403;border:0;box-shadow:0 0 28px rgba(238,195,90,.3)}
+.lane.now b{border-color:rgba(28,20,3,.35)}
+.lane.past{background:#1a160e;color:#e9e0c6}.lane.past b{color:#9d9275;border-color:var(--line)}
+.dash{color:#1c1403}.dash::before{background:linear-gradient(180deg,#ffe58a,#d6a22a)}.dash::after{background:transparent;border:2px solid #d6a22a}
+.dash small{color:#4a3605}.dash .chev i{background:#1c1403}
+.hub h2,.hub.old h2{border-bottom:1px solid #6b5518;color:var(--navy)}
+.start{background:transparent;border:1px solid #8a6a12;border-radius:12px;color:var(--ink)}.start b{color:var(--gold)}
+.course li,.hub a.set.tile,.cats a,a.set.book{background:var(--card);border-color:var(--line);color:var(--ink)}
+.course .qty,.hub .tile .cnt{background:var(--gold);color:#1c1403}
+a.set.book{border-color:#8a6a12}
+.door,a.set.door,.door+.door{background:var(--card);border:1px solid #8a6a12}.door strong{color:var(--gold)}.door span{color:var(--mute)}
+.hub .hero-lb{background:linear-gradient(135deg,#17120a,#2b2108,#17120a);border:2px solid #c99a2c;border-radius:16px;box-shadow:0 0 26px rgba(201,154,44,.3)}
+.pc,.pc.p1,.pc.p2,.pc.p3,.rest span{background:#2a2210}
+.btn,.btn:hover{background:linear-gradient(180deg,#ffe58a,#d6a22a);color:#1c1403}
+.opt{background:#221d12}.opt.right{background:var(--okbg)}.opt.wrong{background:var(--badbg)}
+body:not(.hub) .hero{background:linear-gradient(135deg,#17120a,#33270a);border:1px solid #8a6a12}.hero .sub{color:var(--mute)}
+/* โลโก้กลางหน้า วงกลม ไม่มีพื้นขาว */
+.top-bar{flex-direction:column-reverse;justify-content:center;gap:8px;border:0;padding-top:24px;padding-bottom:0}
+.top-bar .duo{justify-content:center;align-items:center;gap:22px;margin:0 auto}
+.top-bar .duo .logo{width:104px;height:104px;border:0;border-radius:50%;padding:0;background:none;box-shadow:0 0 0 3px #d9ad45,0 0 24px rgba(238,195,90,.5)}
+.brand{color:var(--mute);font-size:.95rem}
+.track .inner{padding-top:18px}
+/* ตัวหนังสือในป้าย 69 ต้องเข้ม ไม่รับสไตล์เลข 69 */
+.lane.past .dash b{color:#1c1403;border:0;padding:0;min-width:0;font-style:italic}
+.lane.past .dash small{color:#4a3605}
+.hub .lane .dash .txt{padding:0}
+@media (max-width:640px){.lane.past{display:grid;grid-template-columns:auto 1fr;column-gap:18px}.lane.past .dash{grid-column:1/-1;margin:4px 6px 18px 0}.lane.past>b{min-width:2.1em}}
+/* ป้ายลำดับข้อในหน้าทำข้อสอบ */
+body:not(.hub) .top{background:none;border:0;box-shadow:none;color:var(--mute)}
+
+/* ===== เด้งลอยมีมิติ: ชี้ = ลอยขึ้น, กด = ยุบ ===== */
+:is(.lane,.course li,.hub a.set.tile,.door,.cats a,a.set.book,.start,.hero-lb,.top-bar .logo,.opt,.btn,article.ep,a.f,a.b,button.dl,.back,a.home){
+  transition:translate .22s cubic-bezier(.2,.9,.3,1.6),scale .22s cubic-bezier(.2,.9,.3,1.6),box-shadow .22s!important}
+@media (hover:hover){
+  :is(.course li,.hub a.set.tile,.door,a.set.book,article.ep,.top-bar .logo):hover{translate:0 -10px;scale:1.04;position:relative;z-index:5;
+    box-shadow:0 22px 34px rgba(0,0,0,.6),0 0 0 2px #eec35a,0 0 30px rgba(238,195,90,.4)!important}
+  :is(.lane,.start,.hub .hero-lb):hover{translate:0 -6px;scale:1.015;position:relative;z-index:5;box-shadow:0 18px 30px rgba(0,0,0,.6),0 0 26px rgba(238,195,90,.45)!important}
+  :is(.cats a,.opt:not(:disabled),.btn,a.f,a.b,button.dl):hover{translate:0 -4px;scale:1.02;box-shadow:0 10px 18px rgba(0,0,0,.55),0 0 16px rgba(238,195,90,.35)!important}
+  :is(.back,a.home):hover{translate:-4px 0}
+}
+:is(.lane,.course li,.hub a.set.tile,.door,.cats a,a.set.book,.start,.top-bar .logo,.opt:not(:disabled),.btn,a.f,a.b,button.dl):active{translate:0 0;scale:.97;transition-duration:.08s!important}
+@media (prefers-reduced-motion:reduce){:is(.lane,.course li,.hub a.set.tile,.door,.cats a,a.set.book,.start,.hero-lb,.top-bar .logo,.opt,.btn,article.ep,a.f,a.b,button.dl){translate:none!important;scale:none!important;transition:none!important}}
+
+/* ปูพื้นฐานย้อนหลัง */
+.basics-go{display:flex;align-items:center;gap:18px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#1a160e,#33270a);border:2px solid #c99a2c;border-radius:16px;padding:18px 20px}
+.basics-go strong{display:block;font-family:var(--fd);font-size:1.5rem;line-height:1.35;color:#f5cf66}
+.basics-go .play{flex:none;width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#ffe58a,#d6a22a);position:relative}
+.basics-go .play::after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #1c1403}
+.track h1.long{font-size:clamp(2rem,7vw,3.6rem);line-height:1.35}
+.basics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.basics .ep{background:var(--card);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.basics a{display:block;color:inherit;text-decoration:none;height:100%}
+.basics .thumb{aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:.9rem}
+.basics img{width:100%;height:100%;object-fit:cover;display:block}
+.basics strong{display:block;font-size:.95rem;line-height:1.4;padding:9px 12px 12px}
+.basics .novid{opacity:.6}
+:is(.basics-go,.basics .ep:not(.novid)){transition:translate .22s,scale .22s,box-shadow .22s}
+@media (hover:hover){:is(.basics-go,.basics .ep:not(.novid)):hover{translate:0 -8px;scale:1.02;box-shadow:0 18px 30px rgba(0,0,0,.6),0 0 24px rgba(238,195,90,.45)}}
+:is(.basics-go,.basics .ep:not(.novid)):active{translate:0 0;scale:.97}
+@media (prefers-reduced-motion:reduce){:is(.basics-go,.basics .ep){translate:none!important;scale:none!important;transition:none}}
+
+/* ===== Road map สนามสอบ ===== */
+.rnote{color:var(--mute);margin:0 0 18px}
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative}
+.road::before{content:"";position:absolute;left:4%;right:4%;top:23px;height:26px;border-radius:99px;background:#2a2418;border:2px solid #8a6a12}
+.road::after{content:"";position:absolute;left:5%;right:5%;top:35px;height:3px;background:repeating-linear-gradient(90deg,#ffe58a 0 14px,transparent 14px 26px);animation:drive 1.2s linear infinite}
+@keyframes drive{to{background-position:26px 0}}
+.road li{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:1}
+.road .pin{position:relative;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;background:radial-gradient(circle at 30% 25%,#4a3a10,#17120a);border:3px solid #eec35a;box-shadow:0 0 18px rgba(238,195,90,.45)}
+.road .pin i{position:absolute;right:-6px;bottom:-4px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 .95rem var(--fd);background:linear-gradient(180deg,#ffe58a,#d6a22a);color:#1c1403}
+.road .stop{flex:1;width:100%;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 10px 14px}
+.road strong{display:block;font-family:var(--fd);font-size:1.08rem;line-height:1.35;color:#f7da86}
+.road em{display:inline-block;font-style:normal;font-weight:700;font-size:.78rem;border:1px solid #8a6a12;border-radius:99px;padding:1px 10px;margin:6px 0}
+.road em.known{background:#eec35a;color:#1c1403}
+.road small{display:block;color:var(--mute);font-size:.8rem;line-height:1.5}
+.road li{transition:translate .22s,scale .22s}
+@media (hover:hover){.road li:hover{translate:0 -8px;scale:1.04;z-index:3}.road li:hover .stop{border-color:#eec35a;box-shadow:0 18px 28px rgba(0,0,0,.6),0 0 22px rgba(238,195,90,.4)}}
+.road li:active{translate:0 0;scale:.97}
+@media (max-width:760px){
+  .road{grid-template-columns:1fr;gap:14px}
+  .road::before{left:23px;right:auto;top:30px;bottom:30px;width:26px;height:auto}
+  .road::after{left:35px;right:auto;top:34px;bottom:34px;width:3px;height:auto;background:repeating-linear-gradient(180deg,#ffe58a 0 14px,transparent 14px 26px);animation:drivey 1.2s linear infinite}
+  .road li{flex-direction:row;align-items:center}
+  .road .pin{flex:none}
+  .road .stop{text-align:left}
+}
+@keyframes drivey{to{background-position:0 26px}}
+@media (prefers-reduced-motion:reduce){.road::after{animation:none}.road li{translate:none!important;scale:none!important}}
+.road *{box-sizing:border-box}.road li{min-width:0}.road small{white-space:pre-line}
+
+/* ไอคอน roadmap แบบรูป */
+.road .pin{width:92px;height:92px;overflow:visible;padding:0}
+.road .pin img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.road::before{top:33px}.road::after{top:45px}
+@media (max-width:760px){.road::before{left:33px;top:40px;bottom:40px}.road::after{left:45px;top:44px;bottom:44px}.road .pin{width:92px}}
+
+/* ปกข้อสอบจริงปี 69: จัตุรัสแบบการ์ดคอร์ส */
+.hub .tile[data-id^=real69] .cv.poster{aspect-ratio:1/1}
+.hub .tile[data-id^=real69] .cv.poster .no{top:8px;bottom:auto}
+</style>
+</head><body>
+<header><div class="in"><a class="back" href="videos.html">← กลับหน้าคลิปติวย้อนหลัง</a><h1>📁 ไฟล์ติวของครูพัด</h1><p>แตะที่ไฟล์เพื่อเปิด/ดาวน์โหลด • สำหรับสมาชิกเท่านั้น โปรดอย่าแชร์ต่อ</p></div></header>
+<div class="wrap"><h2>🎯 ข้อสอบไลฟ์สด คืนหมาเห่า</h2><a class="f" href="live13_set1.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">คืนหมาเห่า 13 (28 ต.ค.) ชุดที่ 1 • กีฬาและกติกา</span><span class="s">PDF 1.5 MB</span></a><a class="f" href="live13_set2.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">คืนหมาเห่า 13 (28 ต.ค.) ชุดที่ 2 • กีฬาและกติกา</span><span class="s">PDF 1.0 MB</span></a><a class="f" href="live12_set1.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">คืนหมาเห่า 12 (21 ต.ค.) ชุดที่ 1 • วิทยาศาสตร์การกีฬา + สุขศึกษา/โภชนาการ</span><span class="s">PDF 1.2 MB</span></a><a class="f" href="live12_set2.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">คืนหมาเห่า 12 (21 ต.ค.) ชุดที่ 2 • วิทยาศาสตร์การกีฬา + สุขศึกษา/โภชนาการ</span><span class="s">PDF 0.7 MB</span></a><a class="f" href="live10_set1.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">คืนหมาเห่า 10 (14 ต.ค.) ชุดที่ 1 • กายวิภาค + ปฐมพยาบาล/ประวัติ/การสอน</span><span class="s">PDF 1.3 MB</span></a><a class="f" href="live10_set2.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">คืนหมาเห่า 10 (14 ต.ค.) ชุดที่ 2 • กายวิภาค + ปฐมพยาบาล/ประวัติ/การสอน</span><span class="s">PDF 1.2 MB</span></a><h2>✍️ ไฟล์ฝึกทำ (ข้อสอบเก็งชุดใหม่ 50 ข้อ)</h2><a class="f" href="practice_live13.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">ไลฟ์ 28 ต.ค. (คืนหมาเห่า 13) • ไฟล์ฝึกทำ กติกากีฬา 45 ข้อ</span><span class="s">PDF 0.7 MB</span></a><a class="f" href="practice_set3.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">ชุดที่ 3 • แนวฝึกโบนัส 50 ข้อ</span><span class="s">PDF 2.2 MB</span></a><a class="f" href="practice_set4.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">ชุดที่ 4 • สรุปมหกรรมกีฬา 50 ข้อ</span><span class="s">PDF 1.0 MB</span></a><a class="f" href="online_set4.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">ข้อสอบออนไลน์ ชุดที่ 4 • สรุปมหกรรมกีฬา 50 ข้อ (แบบกดลิงก์)</span><span class="s">PDF 1.3 MB</span></a><h2>📘 สรุปอัพเดทกีฬา</h2><a class="f" href="sum_games.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">สรุปมหกรรมกีฬา • ซีเกมส์ เอเชียนเกมส์ บอลโลก โอลิมปิก</span><span class="s">PDF 3.9 MB</span></a><a class="f" href="sum_wc_olympic.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="t">สรุปบอลโลก โอลิมปิก • ฉบับเต็ม</span><span class="s">PDF 4.1 MB</span></a></div></body></html>
