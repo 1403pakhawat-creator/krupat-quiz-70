@@ -52,7 +52,7 @@
     '<p style="margin:0 0 14px;color:#bcae85;font-size:.95rem">กรอกรหัสสมาชิกเพื่อเข้าใช้งาน</p>' +
     '<input id="kqcode" autocomplete="off" autocapitalize="characters" placeholder="เช่น KP-AB12-CD34" style="width:100%;box-sizing:border-box;font:inherit;font-size:1.15rem;text-align:center;letter-spacing:1px;padding:12px;border-radius:12px;border:2px solid #aab4d4;background:#fff;color:#111;text-transform:uppercase">' +
     '<button id="kqgo" style="margin-top:12px;width:100%;font:inherit;font-weight:700;font-size:1.1rem;padding:12px;border:0;border-radius:12px;background:#eec35a;color:#1c1403;cursor:pointer">เข้าสู่ระบบ</button>' +
-    '<p id="kqmsg" style="min-height:1.4em;margin:10px 0 0;color:#b3261e;font-size:.9rem"></p>' +
+    '<p id="kqmsg" style="min-height:1.4em;margin:10px 0 0;color:#ff9a8f;font-size:.9rem"></p>' +
     (URL ? '<p style="margin:12px 0 0"><a id="kqclaim" href="#" style="color:#eec35a;font-size:.95rem;font-weight:700">โอนแล้ว? แนบสลิปรับรหัสทันที</a></p>' +
       '<p style="margin:8px 0 0"><a id="kqforgot" href="#" style="color:#bcae85;font-size:.85rem">ลืมรหัส? กู้รหัสด้วยอีเมล</a></p>' : '<p style="margin:6px 0 0;color:#bcae85;font-size:.8rem">ลืมรหัส? ติดต่อทีมงานครูพัดเพื่อขอรหัสใหม่</p>') + '</div>';
   var mounted = false;
@@ -94,16 +94,16 @@
         (rc ? '<input id="kqnm" type="hidden" value="">' : '<input id="kqnm" autocomplete="name" placeholder="ชื่อจริง นามสกุลจริง (ตามสลิปโอนเงิน)" style="' + fs + '">') +
         '<input id="kqem" type="email" autocomplete="email" autocapitalize="none" placeholder="' + (rc ? 'อีเมลที่เคยใช้รับรหัส' : 'อีเมล (ไว้ติดต่อ/กู้รหัส)') + '" style="' + fs + '">' +
         (rc ? '<input id="kqsl" type="hidden">' : '<label style="display:block;margin-top:8px;color:#bcae85;font-size:.85rem;text-align:left">รูปสลิปการโอน (บังคับ)</label>' +
-        '<input id="kqsl" type="file" accept="image/*" style="width:100%;color:#0c1330;font-size:.9rem">') +
+        '<input id="kqsl" type="file" accept="image/*" style="width:100%;color:#fff3cf;font-size:.95rem;border:1px dashed #c9a227;border-radius:10px;padding:10px;box-sizing:border-box">') +
         '<button id="kqsend" style="margin-top:12px;width:100%;font:inherit;font-weight:700;font-size:1.05rem;padding:12px;border:0;border-radius:12px;background:#eec35a;color:#1c1403;cursor:pointer">' + (rc ? 'กู้รหัสของฉัน' : 'รับรหัส') + '</button>' +
         '<button id="kqrev" style="display:none;margin-top:8px;width:100%;font:inherit;font-weight:700;padding:11px;border:2px solid #eec35a;border-radius:6px;background:transparent;color:#eec35a;cursor:pointer">ส่งให้ทีมงานตรวจสลิป</button>' +
-        '<p id="kqcm" style="min-height:1.4em;margin:10px 0 0;color:#b3261e;font-size:.9rem;white-space:pre-line"></p>' +
+        '<p id="kqcm" style="min-height:1.4em;margin:10px 0 0;color:#ff9a8f;font-size:.9rem;white-space:pre-line"></p>' +
         '<p style="margin:4px 0 0"><a id="kqback" href="#" style="color:#bcae85;font-size:.85rem">← กลับไปกรอกรหัส</a></p>';
       var em = card.querySelector('#kqem'), nm = card.querySelector('#kqnm'), fl = card.querySelector('#kqsl'),
           sd = card.querySelector('#kqsend'), rv = card.querySelector('#kqrev'), cm = card.querySelector('#kqcm'), img = null;
       card.querySelector('#kqback').onclick = function (e) { e.preventDefault(); card.innerHTML = home; mounted = false; ov.remove(); mount(); };
       [em, nm].forEach(function (i) { i.addEventListener('keydown', function (e) { e.stopPropagation(); }); });
-      function say(t, ok) { cm.style.color = ok ? '#136c34' : '#b3261e'; cm.textContent = t; }
+      function say(t, ok) { cm.style.color = ok ? '#7ee2a0' : '#ff9a8f'; cm.textContent = t; }
       function shrink(file) {   // ย่อรูปเป็น JPEG ไม่เกิน 1400px ก่อนส่ง
         return new Promise(function (res, rej) {
           var r = new FileReader();
@@ -140,15 +140,15 @@
           '<div id="kqcode2" style="background:#fff;color:#111;border-radius:12px;padding:12px;font-size:1.5rem;font-weight:800;letter-spacing:2px;border:3px solid #ffd02e;user-select:all">' + code + '</div>' +
           '<button id="kqcp" style="margin-top:10px;width:100%;font:inherit;font-weight:700;padding:11px;border:2px solid #eec35a;border-radius:6px;background:transparent;color:#eec35a;cursor:pointer">📋 คัดลอกรหัส</button>' +
           '<button id="kqenter" style="margin-top:8px;width:100%;font:inherit;font-weight:700;font-size:1.1rem;padding:12px;border:0;border-radius:12px;background:#eec35a;color:#1c1403;cursor:pointer">เข้าใช้งานเลย ▶</button>' +
-          '<p id="kqem2" style="min-height:1.3em;margin:8px 0 0;color:#136c34;font-size:.85rem">' + (mailed ? 'ส่งสำเนาเข้าอีเมลแล้ว' : '') + '</p>' +
-          '<p style="margin:2px 0 0;color:#bcae85;font-size:.78rem">รหัสนี้ใช้ได้ 3 เครื่อง โปรดอย่าส่งต่อให้ผู้อื่น</p>';
+          '<p id="kqem2" style="min-height:1.3em;margin:8px 0 0;color:#7ee2a0;font-size:.85rem">' + (mailed ? 'ส่งสำเนาเข้าอีเมลแล้ว' : '') + '</p>' +
+          '<p style="margin:2px 0 0;color:#bcae85;font-size:.78rem">รหัสนี้ใช้ได้ 5 เครื่อง โปรดอย่าส่งต่อให้ผู้อื่น</p>';
         var m2 = card.querySelector('#kqem2');
         card.querySelector('#kqcp').onclick = function () {
           var done = function () { m2.textContent = 'คัดลอกแล้ว ✅'; };
           try { navigator.clipboard.writeText(code).then(done, function () { m2.textContent = 'กดค้างที่รหัสแล้วคัดลอกเองได้เลย'; }); } catch (e) { m2.textContent = 'กดค้างที่รหัสแล้วคัดลอกเองได้เลย'; }
         };
         card.querySelector('#kqenter').onclick = function (ev) {
-          ev.target.disabled = true; m2.style.color = '#b3261e'; m2.textContent = 'กำลังเข้าสู่ระบบ...';
+          ev.target.disabled = true; m2.style.color = '#ff9a8f'; m2.textContent = 'กำลังเข้าสู่ระบบ...';
           check(code).then(function (r) { if (r && r.ok) finishLogin(code, r); else { ev.target.disabled = false; m2.textContent = 'เข้าระบบไม่สำเร็จ ลองกรอกรหัสด้านบนอีกครั้ง'; } }).catch(function () { ev.target.disabled = false; m2.textContent = 'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'; });
         };
       }
