@@ -136,7 +136,8 @@
       function linkList(d) {   // ลิงก์ไฟล์/จัดส่ง/กลุ่ม ตามโปรที่จ่าย (เซิร์ฟเวอร์ส่งมาใน r.deliver)
         var items = (d.files || []).map(function (f) { return ['📄 ' + f.t, f.u]; });
         if (d.shipForm) items.unshift(['📮 แจ้งที่อยู่จัดส่งหนังสือ (รอประมาณ 60 วัน)', d.shipForm]);
-        if (d.lineVip) items.push(['💬 กลุ่มไลน์ VIP ปรึกษาการสอบ', d.lineVip]);
+        if (d.lineBook) items.splice(1, 0, ['💬 เข้ากลุ่มไลน์ พรีออเดอร์หนังสือ (รหัสเข้ากลุ่ม ' + (d.bookPass || '') + ')', d.lineBook]);
+        if (d.lineVip) items.push(['💬 กลุ่มไลน์ VIP70 แจ้งข่าวติว 70', d.lineVip]);
         if (d.lineMedia) items.push(['🎁 กลุ่มสื่อตลอดชีพ', d.lineMedia]);
         var box = document.createElement('div'); box.style.cssText = 'margin-top:12px;text-align:left';
         box.innerHTML = '<p style="margin:0;color:#eec35a;font-size:.9rem;font-weight:700">กดเปิดและเก็บลิงก์ก่อนเข้าใช้งานนะครับ 👇</p>';
