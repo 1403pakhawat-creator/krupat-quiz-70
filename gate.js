@@ -5,6 +5,21 @@
 (function () {
   var URL = 'https://script.google.com/macros/s/AKfycbzKbHvlS18bfD2PRaZYYcgQ34-m_oMIf5TSeeQ-nnbjT3KKrx8wEeIE0SkvN04ot-72pQ/exec', SALT = 'krupat-2570|', HASHES = [], DAYS = 30, KEY = 'kp70_gate_v2', DKEY = 'kp70_dev_v1';
   window.KQ_GUEST = false;
+  // สถิติผู้เข้าชม (ไม่เก็บชื่อ/อีเมล): vid = รหัสสุ่มประจำเบราว์เซอร์; เปิดเว็บด้วย ?me=1 ครั้งหนึ่ง = เครื่องนี้ไม่ถูกนับ (เครื่องบอส)
+  function vid() { try { var v = localStorage.getItem('kq70_vid'); if (!v) { v = 'v' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('kq70_vid', v); } return v; } catch (e) { return ''; } }
+  (function () {
+    try {
+      if (/[?&]me=1\b/.test(location.search)) localStorage.setItem('kq70_me', '1');
+      if (!false || !URL || localStorage.getItem('kq70_me') || !vid()) return;   // false = false จนกว่าจะตั้ง web_stats ใน config.json (เซิร์ฟเวอร์ปี 70 ยังไม่มี action hit)
+      var q = function (n) { var m = location.search.match(new RegExp('[?&]' + n + '=([^&]+)')); return m ? decodeURIComponent(m[1]) : ''; };
+      var rh = ''; try { rh = document.referrer ? new window.URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+      if (rh === location.hostname) rh = '';
+      var src = q('src') || q('utm_source') || (/facebook|fb\.com|fb\.me/.test(rh) ? 'facebook' : /line\.me|line-apps|lin\.ee/.test(rh) ? 'line' : /youtu/.test(rh) ? 'youtube' : /google/.test(rh) ? 'google' : /tiktok/.test(rh) ? 'tiktok' : rh ? 'other' : 'direct');
+      var pg = location.pathname.split('/').pop() || 'index.html';
+      new Image().src = URL + '?action=hit&vid=' + encodeURIComponent(vid()) + '&p=' + encodeURIComponent(pg) + '&src=' + encodeURIComponent(src) + '&ref=' + encodeURIComponent(rh) + '&dv=' + (/Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'mobile' : 'desktop') + '&sw=' + screen.width + 'x' + screen.height + '&lg=' + encodeURIComponent((navigator.language || '').slice(0, 10));
+    } catch (e) {}
+  })();
+
   var CLAIMK = (location.search.match(/[?&]k=([A-Za-z0-9]{8,64})/) || [])[1] || '';   // ลิงก์ลับสำหรับขอรหัส: ไม่มี ?k=... ก็ไม่เห็นลิงก์ขอรหัส/กู้รหัส (ดู claim_free.gs CLAIM_KEY)
   function dev() { try { var d = localStorage.getItem(DKEY); if (!d) { d = 'd' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(DKEY, d); } return d; } catch (e) { return 'tmp' + Math.random().toString(36).slice(2); } }
   function saved() { try { var v = JSON.parse(localStorage.getItem(KEY)); if (v && v.t && Date.now() - v.t < DAYS * 864e5) return v; } catch (e) {} return null; }
@@ -90,7 +105,7 @@
       var rc = mode === 'recover';
       var fs = 'width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:11px;border-radius:12px;border:2px solid #aab4d4;background:#fff;color:#111;margin-top:8px';
       card.innerHTML = '<div style="font-size:38px">🧾</div><h2 style="margin:6px 0 4px;color:#eec35a;font-size:1.3rem">' + (rc ? 'กู้รหัสด้วยอีเมล' : 'รับรหัสทันที') + '</h2>' +
-        '<p style="margin:0 0 8px;color:#bcae85;font-size:.9rem">' + (rc ? 'กรอกอีเมลที่เคยใช้รับรหัส ระบบจะแสดงรหัสเดิมของคุณให้ทันที (ไม่ต้องแนบสลิป)' : 'ยอดโอนต้องตรง 1,699 / 1,499 / 999 / 799 บาท กรอกชื่อจริง อีเมล แล้วแนบสลิป ระบบตรวจผ่านจะแสดงรหัสให้ทันที') + '</p>' +
+        '<p style="margin:0 0 8px;color:#bcae85;font-size:.9rem">' + (rc ? 'กรอกอีเมลที่เคยใช้รับรหัส ระบบจะแสดงรหัสเดิมของคุณให้ทันที (ไม่ต้องแนบสลิป)' : 'ยอดโอนต้องตรง 1,699 / 1,499 / 1,299 / 999 / 799 บาท กรอกชื่อจริง อีเมล แล้วแนบสลิป ระบบตรวจผ่านจะแสดงรหัสให้ทันที') + '</p>' +
         (rc ? '<input id="kqnm" type="hidden" value="">' : '<input id="kqnm" autocomplete="name" placeholder="ชื่อจริง นามสกุลจริง (ตามสลิปโอนเงิน)" style="' + fs + '">') +
         '<input id="kqem" type="email" autocomplete="email" autocapitalize="none" placeholder="' + (rc ? 'อีเมลที่เคยใช้รับรหัส' : 'อีเมล (ไว้ติดต่อ/กู้รหัส)') + '" style="' + fs + '">' +
         (rc ? '<input id="kqsl" type="hidden">' : '<label style="display:block;margin-top:8px;color:#bcae85;font-size:.85rem;text-align:left">รูปสลิปการโอน (บังคับ)</label>' +
@@ -124,7 +139,7 @@
       }
       function post(action) {
         return fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: action, key: CLAIMK, email: em.value.trim(), name: nm.value.trim(), image: img }) }).then(function (r) { return r.json(); });
+          body: JSON.stringify({ action: action, key: CLAIMK, email: em.value.trim(), name: nm.value.trim(), image: img, vid: vid() }) }).then(function (r) { return r.json(); });
       }
       function after(r) {
         sd.disabled = false; rv.disabled = false;
