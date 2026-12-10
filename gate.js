@@ -105,7 +105,7 @@
       var rc = mode === 'recover';
       var fs = 'width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:11px;border-radius:12px;border:2px solid #aab4d4;background:#fff;color:#111;margin-top:8px';
       card.innerHTML = '<div style="font-size:38px">🧾</div><h2 style="margin:6px 0 4px;color:#eec35a;font-size:1.3rem">' + (rc ? 'กู้รหัสด้วยอีเมล' : 'รับรหัสทันที') + '</h2>' +
-        '<p style="margin:0 0 8px;color:#bcae85;font-size:.9rem">' + (rc ? 'กรอกอีเมลที่เคยใช้รับรหัส ระบบจะแสดงรหัสเดิมของคุณให้ทันที (ไม่ต้องแนบสลิป)' : 'ยอดโอนต้องตรง 1,699 / 1,499 / 1,299 / 999 / 799 บาท กรอกชื่อจริง อีเมล แล้วแนบสลิป ระบบตรวจผ่านจะแสดงรหัสให้ทันที') + '</p>' +
+        '<p style="margin:0 0 8px;color:#bcae85;font-size:.9rem">' + (rc ? 'กรอกอีเมลที่เคยใช้รับรหัส ระบบจะแสดงรหัสเดิมของคุณให้ทันที (ไม่ต้องแนบสลิป)' : 'ยอดโอนต้องตรงตามราคาแพ็กที่เลือก (1,699 / 1,499 / 999 บาท) กรอกชื่อจริง อีเมล แล้วแนบสลิป ระบบตรวจผ่านจะแสดงรหัสให้ทันที') + '</p>' +
         (rc ? '<input id="kqnm" type="hidden" value="">' : '<input id="kqnm" autocomplete="name" placeholder="ชื่อจริง นามสกุลจริง (ตามสลิปโอนเงิน)" style="' + fs + '">') +
         '<input id="kqem" type="email" autocomplete="email" autocapitalize="none" placeholder="' + (rc ? 'อีเมลที่เคยใช้รับรหัส' : 'อีเมล (ไว้ติดต่อ/กู้รหัส)') + '" style="' + fs + '">' +
         (rc ? '<input id="kqsl" type="hidden">' : '<label style="display:block;margin-top:8px;color:#bcae85;font-size:.85rem;text-align:left">รูปสลิปการโอน (บังคับ)</label>' +
